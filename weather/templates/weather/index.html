@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="{% static 'weather/style.css' %}">
+</head>
+<body>
+    <div class="weather-card">
+        <h1>Погода ☀️</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="city" placeholder="Введи місто..." required>
+            <button type="submit">Знайти</button>
+        </form>
+
+        {% if weather %}
+            <div class="result">
+                <h2>{{ weather.name }} 🌍</h2>
+                <p style="font-size: 24px;">{{ weather.main.temp }} °C</p>
+                <p>Опис: {{ weather.weather.0.description }} ☁️</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
